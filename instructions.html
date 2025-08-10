@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Instructions</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color:  #0D1117;
+    }
+    .container {
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 20px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+    h1 {
+      background-color: #58A6FF;
+      color: white;
+      padding: 10px;
+      border-radius: 5px;
+    }
+    h2 {
+      color: #58A6FF;
+    }
+    ul {
+      text-align: left;
+      margin: 20px 0;
+    }
+    li {
+      margin-bottom: 10px;
+    }
+    button {
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 id="pageTitle">Test Instructions</h1>
+    <h2 id="welcomeMessage"></h2>
+    <p><strong>Important Instructions:</strong></p>
+    <ul id="instructionsList"></ul>
+    <p>Good luck with the test!</p>
+    <button id="startQuizButton">Start Test</button>
+  </div>
+
+  <script>
+   
+    const username = localStorage.getItem("username");
+    const examType = localStorage.getItem("examType");
+
+   
+    const welcomeMessage = document.getElementById("welcomeMessage");
+    const pageTitle = document.getElementById("pageTitle");
+    const instructionsList = document.getElementById("instructionsList");
+
+    
+    const instructionsData = {
+      "C": [
+        "The test consists of 10 multiple-choice questions focused on C programming.",
+        "You will have a total of 12 minutes to complete the test.",
+        "Each question carries 1 mark, and there is no negative marking.",
+        "Make sure you are familiar with basic syntax, pointers, and data structures.",
+        "Do not refresh or navigate away from the test page."
+      ],
+      "C++": [
+        "The test consists of 10 multiple-choice questions focused on C++ programming.",
+        "You will have a total of 15 minutes to complete the test.",
+        "Each question carries 1 mark, and there is no negative marking.",
+        "Make sure you are familiar with OOP concepts, STL, and advanced data structures.",
+        "Do not refresh or navigate away from the test page."
+      ],
+      "Java": [
+        "The test consists of 10 multiple-choice questions focused on Java programming.",
+        "You will have a total of 15 minutes to complete the test.",
+        "Each question carries 1 mark, and there is no negative marking.",
+        "Make sure you are familiar with OOP concepts, exception handling, and multi-threading.",
+        "Do not refresh or navigate away from the test page."
+      ],
+      "Python": [
+        "The test consists of 10 multiple-choice questions focused on Python programming.",
+        "You will have a total of 10 minutes to complete the test.",
+        "Each question carries 1 mark, and there is no negative marking.",
+        "Make sure you are familiar with basic syntax, libraries, and data handling techniques.",
+        "Do not refresh or navigate away from the test page."
+      ]
+    };
+
+   
+    if (username && examType) {
+      
+      welcomeMessage.textContent = `Hello, ${username}! Here are the instructions for the ${examType} test.`;
+      pageTitle.textContent = `${examType} Test Instructions`;
+
+      
+      const examInstructions = instructionsData[examType] || [
+        "The test consists of 10 questions.",
+        "You will have a total of 10 minutes to complete the test.",
+        "Each question carries 1 mark.",
+        "Do not refresh or navigate away from the test page."
+      ];
+      examInstructions.forEach(instruction => {
+        const li = document.createElement("li");
+        li.textContent = instruction;
+        instructionsList.appendChild(li);
+      });
+    } else {
+      welcomeMessage.textContent = "Hello! Please register to proceed.";
+      
+      setTimeout(() => {
+        window.location.href = "registration.html";
+      }, 3000);
+    }
+
+    
+    document.getElementById("startQuizButton").addEventListener("click", function () {
+      window.location.href = "quiz.html"; 
+    });
+  </script>
+</body>
+</html>

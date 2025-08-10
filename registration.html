@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coding Languages Preferences</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #0D1117; 
+      color: #C9D1D9; 
+    }
+    .container {
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 20px;
+      background-color: #0D1117; 
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+    h1 {
+      background-color: #58A6FF;
+      color: white;
+      padding: 10px;
+      border-radius: 5px;
+    }
+    input, select, button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #C9D1D9;
+      border-radius: 5px;
+      background-color: #0D1117;
+      color: #C9D1D9;
+    }
+    input::placeholder {
+      color: #8B949E;
+    }
+    button {
+      background-color: #58A6FF;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.3s;
+    }
+    button:hover {
+      background-color: #3692fb; 
+      transform: scale(1.05);
+    }
+    label {
+      text-align: left;
+      display: block;
+      margin-top: 10px;
+      color: #C9D1D9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Coding Languages Test Preferences</h1>
+    <form id="registrationForm">
+      <input type="text" id="username" placeholder="Your Name" maxlength="15" required>
+      <input type="number" id="age" placeholder="Your Age" min="10" max="55" required>
+      <label for="examType">Select Your Preferred Language:</label>
+      <select id="examType" required>
+        <option value="">--Choose an option--</option>
+        <option value="C">C</option>
+        <option value="C++">C++</option>
+        <option value="Java">Java</option>
+        <option value="Python">Python</option>
+      </select>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("registrationForm").addEventListener("submit", function (e) {
+      e.preventDefault(); 
+
+      
+      const username = document.getElementById("username").value.trim();
+      const age = parseInt(document.getElementById("age").value.trim());
+      const examType = document.getElementById("examType").value;
+
+      
+      if (!username || age < 10 || age > 55 || !examType) {
+        alert("Please enter valid details for all fields!");
+        return;
+      }
+
+      
+      localStorage.setItem("username", username);
+      localStorage.setItem("examType", examType);
+
+      
+      window.location.href = "instructions.html";
+    });
+  </script>
+</body>
+</html>
